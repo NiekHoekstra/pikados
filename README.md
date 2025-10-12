@@ -27,6 +27,4 @@ async def main():
 
 ## Docs
 
-Please install using
-
-`mkdocs serve`
+Please install using `requirements-docs.txt` and run using `mkdocs serve`.
