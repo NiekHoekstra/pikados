@@ -110,11 +110,13 @@ class AsyncConnection:
 async def connect(
     parameters: Parameters,
     connection_name: Optional[str] = None,
+    loop: Optional[asyncio.AbstractServer] = None
 ) -> AsyncConnection:
     """
     Connect Async.
     :param parameters: Parameters.
     :param connection_name: Connection name shared with RabbitMQ.
+    :param loop: AsyncIO Event Loop.
     :return: AsyncConnection.
     """
     props = parameters.client_properties or {}
@@ -129,6 +131,7 @@ async def connect(
         on_open_callback=f.set_result,
         on_open_error_callback=lambda _, ex: f.set_exception(ex),
         on_close_callback=lambda _, ex: futures.set_exception(ex),
+        custom_ioloop=loop or asyncio.get_running_loop(),
     )
     await f
     return AsyncConnection(con, futures)
